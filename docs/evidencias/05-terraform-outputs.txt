@@ -1,0 +1,26 @@
+=== Fecha: 2026-12-07T01:35:59Z ===
+--- terraform output ---
+acr_id = "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.ContainerRegistry/registries/acrcoopandinadtyo65"
+acr_login_server = "acrcoopandinadtyo65.azurecr.io"
+acr_name = "acrcoopandinadtyo65"
+aks_habilitado = false
+dashboard_id = "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Portal/dashboards/dash-coop-andina"
+key_vault_id = "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.KeyVault/vaults/kv-coop-andina-dtyo65"
+key_vault_name = "kv-coop-andina-dtyo65"
+location = "chilecentral"
+log_analytics_id = "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.OperationalInsights/workspaces/log-coop-andina-dtyo65"
+log_analytics_name = "log-coop-andina-dtyo65"
+postgres_db = "banca"
+postgres_fqdn = "pg-coop-andina-dtyo65.postgres.database.azure.com"
+postgres_user = "cooperativa"
+prefijo = "coop-andina-dtyo65"
+resource_group_name = "rg-coop-andina-prod"
+tags = {
+  "centro_costo" = "AAS8501"
+  "entorno" = "prod"
+  "propietario" = "Equipo Cooperativa Andina"
+}
+tenant_id = "7065205a-96c9-4ea7-9e10-aca31cebef9a"
+
+--- recursos gestionados en el estado ---
+39

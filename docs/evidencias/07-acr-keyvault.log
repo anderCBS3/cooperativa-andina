@@ -1,0 +1,26 @@
+=== ACR y Key Vault 2026-12-07T01:34:28Z ===
+--- ACR ---
+{
+  "adminHabilitado": false,
+  "loginServer": "acrcoopandinadtyo65.azurecr.io",
+  "nombre": "acrcoopandinadtyo65",
+  "publico": "Enabled",
+  "sku": "Basic"
+}
+--- Imágenes en el ACR ---
+Result
+--------
+banca
+Result
+--------
+1.0.0
+1.0.1
+--- Key Vault ---
+{
+  "nombre": "kv-coop-andina-dtyo65",
+  "purgeProtection": true,
+  "rbac": true,
+  "softDeleteDias": 7
+}
+--- Registro temporal (debe estar eliminado) ---
+false

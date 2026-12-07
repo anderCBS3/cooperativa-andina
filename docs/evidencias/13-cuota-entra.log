@@ -1,0 +1,6 @@
+=== Verificación de cuota de Entra ID 2026-12-07T01:35:14Z ===
+--- Intento de crear una identidad administrada ---
+ERROR: (BadRequest) The directory object quota limit for the Tenant has been exceeded. Please ask your administrator to increase the quota limit or delete objects to reduce the used quota.
+Code: BadRequest
+Message: The directory object quota limit for the Tenant has been exceeded. Please ask your administrator to increase the quota limit or delete objects to reduce the used quota.
+rc=0

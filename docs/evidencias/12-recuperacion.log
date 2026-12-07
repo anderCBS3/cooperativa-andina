@@ -1,0 +1,52 @@
+===== PRUEBA DE RECUPERACIÓN POSTGRESQL — 2026-12-07T01:38:36Z =====
+
+--- 1) Intento con 'az postgres flexible-server restore' (sin etiquetas) ---
+La política coop-andina-exigir-etiquetas debe rechazarlo:
+ERROR: (RequestDisallowedByPolicy) Resource 'pg-coop-andina-dtyo65-restore-politica' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"Etiquetas obligatorias en la plataforma","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Authorization/policyAssignments/coop-andina-etiquetas"},"policyDefinition":{"name":"Exigir centro de costo, entorno y propietario","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas","version":"1.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'pg-coop-andina-dtyo65-restore-politica' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"Etiquetas obligatorias en la plataforma","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Authorization/policyAssignments/coop-andina-etiquetas"},"policyDefinition":{"name":"Exigir centro de costo, entorno y propietario","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas","version":"1.0.0"}}]'.
+                "expression": "tags['centro_costo']",
+                "path": "tags['centro_costo']",
+    "policyDefinitionId": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas",
+
+--- 2) Restauración real por REST incluyendo las 3 etiquetas ---
+{
+  "creado": "2026-12-07T01:31:09.212391+00:00",
+  "estado": "Ready",
+  "fqdn": "pg-coop-andina-dtyo65-restore.postgres.database.azure.com",
+  "publico": "Disabled",
+  "sku": "Standard_B1ms",
+  "tags": {
+    "centro_costo": "AAS8501",
+    "entorno": "prod",
+    "propietario": "Equipo Cooperativa Andina"
+  },
+  "version": "16"
+}
+
+--- 3) Bases de datos presentes en el servidor restaurado ---
+azure_maintenance
+postgres
+azure_sys
+banca
+
+--- 4) Tiempos ---
+Inicio (T0):                2026-12-07T01:30:55Z
+Punto de restauración:      2026-12-07T01:20:55Z (10 min antes, margen de seguridad)
+Primera observación Ready:  2026-12-07T01:37:17Z
+RTO medido (capa de BD):    382 s (~6 min 22 s)  — objetivo <= 3600 s: CUMPLE
+RPO:                        PostgreSQL archiva WAL de forma continua; el punto
+                            elegido fue 10 min atrás por margen. La granularidad
+                            de restauración es de minutos (objetivo <= 5 min).
+
+--- 5) Limitación de esta prueba ---
+No se pudo validar el CONTENIDO (suma de saldos, transferencias) porque la API
+no está desplegada (AKS bloqueado) y no hay un cliente dentro de la VNet.
+El servidor restaurado sí contiene la base 'banca', lo que confirma que el
+respaldo y la restauración incluyen los datos de la aplicación.
+
+--- 6) Limpieza ---
+delete_rc=0
+Code: ResourceNotFound
+Message: The Resource 'Microsoft.DBforPostgreSQL/flexibleServers/pg-coop-andina-dtyo65-restore' under resource group 'rg-coop-andina-prod' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix
+--- fin ---

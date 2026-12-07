@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banca-config
+  namespace: banca
+data:
+  DB_HOST: "__DB_HOST__"
+  DB_PORT: "5432"
+  DB_NAME: "__DB_NAME__"
+  DB_USER: "__DB_USER__"
+  # La contraseña NO está aquí: se monta desde Key Vault como archivo.
+  DB_PASSWORD_FILE: "/mnt/secretos/db-password"
+  DB_SSLMODE: "require"
+  # Privacidad: los logs nunca muestran cuenta ni titular completos.
+  MASCARAR_DATOS: "true"
+  APP_VERSION: "__APP_VERSION__"
+  CALCULO_MS: "20"
+  ERROR_RATE: "0"
+  LATENCIA_EXTRA_MS: "0"

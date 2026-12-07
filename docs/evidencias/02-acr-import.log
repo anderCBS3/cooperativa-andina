@@ -1,0 +1,7 @@
+=== Importacion de imagen 2026-12-06T21:15:40Z ===
+ERROR: (InvalidParameters) Operation registries-32fa8960-f1ba-11f1-9bee-bcfce7d4efc6 failed. Resource /subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.ContainerRegistry/registries/acrcoopandinadtyo65 An error occurred when getting manifest. StatusCode: 401, Reason: Unauthorized, Details: {"errors":[{"code":"UNAUTHORIZED","message":"authentication required, visit https://aka.ms/acr/authorization for more information. CorrelationId: 32fa8960-f1ba-11f1-9bee-bcfce7d4efc6"}]}
+Code: InvalidParameters
+Message: Operation registries-32fa8960-f1ba-11f1-9bee-bcfce7d4efc6 failed. Resource /subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.ContainerRegistry/registries/acrcoopandinadtyo65 An error occurred when getting manifest. StatusCode: 401, Reason: Unauthorized, Details: {"errors":[{"code":"UNAUTHORIZED","message":"authentication required, visit https://aka.ms/acr/authorization for more information. CorrelationId: 32fa8960-f1ba-11f1-9bee-bcfce7d4efc6"}]}
+EXIT=1
+--- tags en ACR definitivo ---
+ERROR: 2026-12-06 21:16:04.227920 Error: repository "banca" is not found. Correlation ID: a5fa7dc3-1fe9-4527-a296-5f8bb8b568db.

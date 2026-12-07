@@ -1,0 +1,33 @@
+=== PostgreSQL privado 2026-12-06T21:26:10Z ===
+{
+  "accesoPublico": "Disabled",
+  "almacenamientoGB": 32,
+  "backupsDias": 7,
+  "dnsPrivado": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Network/privateDnsZones/private.postgres.database.azure.com",
+  "estado": "Ready",
+  "fqdn": "pg-coop-andina-dtyo65.postgres.database.azure.com",
+  "geoRedundante": "Disabled",
+  "nombre": "pg-coop-andina-dtyo65",
+  "sku": "Standard_B1ms",
+  "subredDelegada": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Network/virtualNetworks/vnet-coop-andina-dtyo65/subnets/snet-db",
+  "version": "16"
+}
+
+--- Registros en la zona DNS privada ---
+[
+  {
+    "ip": null,
+    "nombre": "@",
+    "tipo": "Microsoft.Network/privateDnsZones/SOA"
+  },
+  {
+    "ip": null,
+    "nombre": "e1b04294a01f",
+    "tipo": "Microsoft.Network/privateDnsZones/A"
+  }
+]
+
+--- Resolucion DNS desde fuera de la VNet (debe fallar) ---
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known

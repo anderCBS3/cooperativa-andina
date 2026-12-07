@@ -1,0 +1,64 @@
+=== Fecha: 2026-12-06T21:13:58Z ===
+--- Retencion de Log Analytics ---
+Nombre                  RetencionDias    TopeDiarioGB    Sku
+----------------------  ---------------  --------------  ---------
+log-coop-andina-dtyo65  90               1.0             PerGB2018
+
+--- Alertas ---
+WARNING: Preview version of extension is disabled by default for extension installation, enabled for modules without stable versions. 
+WARNING: Please run 'az config set extension.dynamic_install_allow_preview=true or false' to config it specifically. 
+WARNING: The command requires the extension scheduled-query. It will be installed first.
+WARNING: No stable version of 'scheduled-query' to install. Preview versions allowed.
+WARNING: The installed extension 'scheduled-query' is in preview.
+Nombre                      Gravedad    Habilitada
+--------------------------  ----------  ------------
+alerta-disponibilidad-pods  1           True
+alerta-errores-api          2           True
+alerta-latencia-p95         2           True
+
+--- Presupuesto ---
+WARNING: Command group 'consumption' is in preview and under development. Reference and support levels: https://aka.ms/CLI_refstatus
+{
+  "avisos": {
+    "actual_GreaterThan_100.000000_Percent": {
+      "contactEmails": [
+        "azuregenerico-30@udivirtual.com.bo"
+      ],
+      "contactGroups": [],
+      "contactRoles": [],
+      "enabled": true,
+      "operator": "GreaterThan",
+      "threshold": "100.0"
+    },
+    "actual_GreaterThan_50.000000_Percent": {
+      "contactEmails": [
+        "azuregenerico-30@udivirtual.com.bo"
+      ],
+      "contactGroups": [],
+      "contactRoles": [],
+      "enabled": true,
+      "operator": "GreaterThan",
+      "threshold": "50.0"
+    },
+    "actual_GreaterThan_80.000000_Percent": {
+      "contactEmails": [
+        "azuregenerico-30@udivirtual.com.bo"
+      ],
+      "contactGroups": [],
+      "contactRoles": [],
+      "enabled": true,
+      "operator": "GreaterThan",
+      "threshold": "80.0"
+    }
+  },
+  "monto": "60.0",
+  "periodo": {
+    "endDate": "2036-12-01T00:00:00Z",
+    "startDate": "2026-12-01T00:00:00Z"
+  }
+}
+
+--- Politica ---
+Nombre                                   Modo     Definicion
+---------------------------------------  -------  ------------------------------------------------------------------------------------------------------------------------------------
+Etiquetas obligatorias en la plataforma  Default  /subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas

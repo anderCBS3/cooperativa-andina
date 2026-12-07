@@ -1,0 +1,33 @@
+=== Prueba de la politica de etiquetas: 2026-12-06T21:13:58Z ===
+ERROR: (RequestDisallowedByPolicy) Resource 'pruebapolitica2733' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"Etiquetas obligatorias en la plataforma","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Authorization/policyAssignments/coop-andina-etiquetas"},"policyDefinition":{"name":"Exigir centro de costo, entorno y propietario","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas","version":"1.0.0"}}]'.
+Code: RequestDisallowedByPolicy
+Message: Resource 'pruebapolitica2733' was disallowed by policy. Policy identifiers: '[{"policyAssignment":{"name":"Etiquetas obligatorias en la plataforma","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Authorization/policyAssignments/coop-andina-etiquetas"},"policyDefinition":{"name":"Exigir centro de costo, entorno y propietario","id":"/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas","version":"1.0.0"}}]'.
+Target: pruebapolitica2733
+Additional Information:Type: PolicyViolation
+Info: {
+    "evaluationDetails": {
+        "evaluatedExpressions": [
+            {
+                "result": "False",
+                "expressionKind": "Field",
+                "expression": "tags['centro_costo']",
+                "path": "tags['centro_costo']",
+                "targetValue": "true",
+                "operator": "Exists"
+            }
+        ]
+    },
+    "policyDefinitionId": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/providers/Microsoft.Authorization/policyDefinitions/coop-andina-exigir-etiquetas",
+    "policyDefinitionName": "coop-andina-exigir-etiquetas",
+    "policyDefinitionDisplayName": "Exigir centro de costo, entorno y propietario",
+    "policyDefinitionVersion": "1.0.0",
+    "policyDefinitionEffect": "deny",
+    "policyAssignmentId": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.Authorization/policyAssignments/coop-andina-etiquetas",
+    "policyAssignmentName": "coop-andina-etiquetas",
+    "policyAssignmentDisplayName": "Etiquetas obligatorias en la plataforma",
+    "policyAssignmentScope": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod",
+    "policyAssignmentParameters": {},
+    "policyExemptionIds": [],
+    "policyEnrollmentIds": []
+}
+EXIT=1
