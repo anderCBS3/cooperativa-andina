@@ -22,8 +22,9 @@ presupuesto. **Toda la infraestructura se crea con Terraform.**
 >   cuota de objetos de Entra ID (`The directory object quota limit for the
 >   Tenant has been exceeded`). Sin identidad administrada no hay AKS ni
 >   Workload Identity.
-> - ⚠️ Las evaluaciones de Defender siguen en caché (se refrescan cada 12–24 h)
->   aunque la remediación ya está aplicada.
+> - ✅ **Defender for Cloud verificado:** 15 evaluaciones en `Healthy`, incluidas
+>   las 6 corregidas por el proyecto (contacto, notificaciones y planes Key Vault,
+>   Resource Manager y Containers). Ver `docs/evidencias/11-defender.log`.
 > - El código de AKS está completo y se activa con `habilitar_aks = true` cuando
 >   el administrador del tenant amplíe la cuota.
 >

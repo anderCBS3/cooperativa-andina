@@ -1,4 +1,26 @@
-=== Defender for Cloud — evidencia de configuración 2026-12-07T01:32:28Z ===
+=== Defender for Cloud — evidencia actualizada 2026-12-10T02:33:25Z ===
+
+--- Resumen de evaluaciones ---
+     15 Healthy
+      8 NotApplicable
+     15 Unhealthy
+
+--- Evaluaciones Healthy (incluye las corregidas por este proyecto) ---
+  ✅ Email notification for high severity alerts should be enabled
+  ✅ Microsoft Defender for Resource Manager should be enabled
+  ✅ Microsoft Defender for Containers should be enabled
+  ✅ Subscriptions should have a contact email address for security issues
+  ✅ Microsoft Defender for Key Vault should be enabled
+  ✅ Email notification to subscription owner for high severity alerts should be enabled
+  ✅ Secure transfer to storage accounts should be enabled
+  ✅ Storage accounts should be migrated to new Azure Resource Manager resources
+  ✅ Diagnostic logs in Key Vault should be enabled
+  ✅ Storage account public access should be disallowed
+  ✅ Key vaults should have deletion protection enabled
+  ✅ Key vaults should have soft delete enabled
+  ✅ Network Watcher should be enabled
+  ✅ Role-Based Access Control should be used on Azure Keyvault Services (AKV)
+  ✅ A maximum of 3 owners should be designated for subscriptions
 
 --- Contacto de seguridad ---
 [
@@ -21,19 +43,18 @@ KeyVaults   Standard
 Arm         Standard
 Containers  Standard
 
---- Diagnóstico Key Vault (REST) ---
+--- Diagnóstico Key Vault ---
 [
   {
     "logs": [
       "AuditEvent",
       "AzurePolicyEvaluationDetails"
     ],
-    "nombre": "kv-a-loganalytics",
-    "workspace": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.OperationalInsights/workspaces/log-coop-andina-dtyo65"
+    "nombre": "kv-a-loganalytics"
   }
 ]
 
---- Diagnóstico PostgreSQL (REST) ---
+--- Diagnóstico PostgreSQL ---
 [
   {
     "logs": [
@@ -46,28 +67,6 @@ Containers  Standard
       "PostgreSQLFlexPGBouncer",
       "PostgreSQLQueryStoreSqlText"
     ],
-    "nombre": "pg-a-loganalytics",
-    "workspace": "/subscriptions/110a3927-93dd-4483-99de-e024117bb5b8/resourceGroups/rg-coop-andina-prod/providers/Microsoft.OperationalInsights/workspaces/log-coop-andina-dtyo65"
+    "nombre": "pg-a-loganalytics"
   }
 ]
-
---- Resumen de evaluaciones (caché de Defender) ---
-      1 Healthy
-      7 NotApplicable
-     10 Unhealthy
-
---- Evaluaciones que la configuración anterior ya corrige (esperando refresco) ---
-  - Email notification for high severity alerts should be enabled
-  - Microsoft Defender for Resource Manager should be enabled
-  - Microsoft Defender for Containers should be enabled
-  - Subscriptions should have a contact email address for security issues
-  - Microsoft Defender for Storage plan should be enabled with Malware Scanning and Sensitive Data Threat Detection
-  - Email notification to subscription owner for high severity alerts should be enabled
-  - Microsoft Defender CSPM should be enabled
-  - Container registries should not allow unrestricted network access
-  - Container registries should use private link
-  - There should be more than one owner assigned to subscriptions
-
-NOTA: la configuración de remediación está aplicada; el motor de evaluación
-se refresca cada 12-24 h y aún muestra el estado anterior. El endpoint de
-refresco (assessments/{id}/refresh) devuelve Not Found en esta suscripción.

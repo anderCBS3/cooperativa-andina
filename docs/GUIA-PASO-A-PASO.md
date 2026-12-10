@@ -172,9 +172,12 @@ administrador del tenant. Por eso `habilitar_aks = false`.
 build` falla con `NoRegisteredProviderFound`, pero la imagen se publicó igual
 con el ACR temporal + `az acr import`. No es un bloqueo para el requisito.
 
-**Limitación 3 — evaluaciones de Defender en caché.** La remediación ya está
-aplicada, pero el motor de evaluación tarda 12–24 h en reflejarla. El endpoint
-`assessments/{id}/refresh` devuelve `Not Found` en esta suscripción.
+**Limitación 3 — evaluaciones de Defender (resuelta).** La remediación se aplicó
+el 6 de diciembre y el 10 de diciembre el motor ya muestra **15 evaluaciones
+`Healthy`**, incluidas las 6 que dependían del proyecto. Las que siguen
+`Unhealthy` son recomendaciones adicionales que no exige el PDF (Defender for
+Storage/CSPM, private link de ACR/Key Vault, más de un owner) y varias tienen
+costo extra.
 
 ### Cómo continuar tú mismo
 

@@ -25,7 +25,7 @@ Leyenda: **✅ cumplido** · **⚠️ parcial** · **❌ bloqueado**
 | 5 | Key Vault con RBAC de mínimo privilegio | ✅ | `kv-coop-andina-dtyo65`: RBAC, purge protection, soft-delete 7 días. El usuario de Terraform tiene `Key Vault Secrets Officer`; la UAMI de la API tendría solo `Secrets User`. Evidencia: `07-acr-keyvault.log` |
 | 6 | 3 réplicas, sondas, límites, PDB y rolling update | ❌ | Manifiestos completos en `k8s/`; no hay clúster donde aplicarlos. |
 | 7 | HPA | ❌ | Manifiesto `k8s/06-hpa.yaml` listo; sin clúster. |
-| 8 | Defender for Cloud con ≥ 3 correcciones | ⚠️ | Aplicadas como código: contacto de seguridad con correo y teléfono, notificaciones de alertas de severidad alta al contacto y a los propietarios, planes **Key Vault, Resource Manager y Containers** en `Standard`, y diagnóstico de Key Vault y PostgreSQL a Log Analytics. La evaluación de Defender aún muestra el estado anterior porque su motor se refresca cada 12–24 h (no existe endpoint de refresco en la API de esta suscripción). Evidencia de configuración: `docs/evidencias/11-defender.log`. |
+| 8 | Defender for Cloud con ≥ 3 correcciones | ✅ | **Verificado:** 15 evaluaciones en `Healthy`, incluidas las 6 corregidas por este proyecto: notificación de alertas graves al contacto, contacto de seguridad con correo, notificación al propietario, Defender for Resource Manager, Defender for Containers, Defender for Key Vault y diagnóstico de Key Vault. También están `Healthy` purge protection, soft-delete y RBAC de Key Vault. Evidencia: `docs/evidencias/11-defender.log`. |
 | 9 | Tablero + 3 alertas por correo | ⚠️ | Creados `dash-coop-andina` y las 3 alertas con el grupo de acciones `ag-coop-andina-dtyo65` hacia `azuregenerico-30@udivirtual.com.bo`. Las alertas están habilitadas, pero no tendrán datos hasta que exista AKS. Evidencia: `10-gobernanza-observabilidad.log` |
 | 10 | Logs sin datos personales + Activity Log 90 días | ⚠️ | Log Analytics con retención de 90 días y diagnóstico del Registro de actividad configurado. La API tiene `MASCARAR_DATOS=true`, pero no está ejecutándose. |
 | 11 | Prueba real de recuperación RTO ≤ 1 h / RPO ≤ 5 min | ⚠️ | **Restauración PITR real ejecutada:** servidor `pg-coop-andina-dtyo65-restore` creado con las 3 etiquetas, `Ready` en **382 s (~6 min 22 s)**, con la base `banca` presente y `publicNetworkAccess=Disabled`; luego eliminado. RTO de la capa de BD: **cumple** (≤ 1 h). La primera tentativa fue rechazada por la política de etiquetas (`RequestDisallowedByPolicy`), lo que se corrigió pasando las etiquetas por REST. **Pendiente:** validar el contenido (suma de saldos/transferencias) porque la API no está desplegada por el bloqueo de AKS. Evidencia: `docs/evidencias/12-recuperacion.log`. |
@@ -91,14 +91,15 @@ paquetes del SO, sin tocar `app.py`), quedó **sin hallazgos HIGH/CRITICAL**.
 Evidencias: `docs/evidencias/01-trivy-scan.log` y
 `docs/evidencias/01-trivy-scan-1.0.1.log`.
 
-### 4.3 Las evaluaciones de Defender tardan en refrescar (limitación temporal)
+### 4.3 Evaluaciones de Defender (resuelto)
 
-La configuración de remediación ya está aplicada, pero `az security assessment
-list` todavía devuelve el estado anterior (caché del motor de evaluación). El
-endpoint `POST .../assessments/{id}/refresh` devuelve `Not Found` en esta
-suscripción. Las evaluaciones pasan a `Healthy` en el siguiente ciclo (12–24 h).
-Mientras tanto, la evidencia son los recursos reales: contacto `On`, planes en
-`Standard` y diagnósticos creados.
+La configuración se aplicó el 6 de diciembre y el motor de evaluación tardó en
+refrescarse. **El 10 de diciembre ya muestra 15 evaluaciones `Healthy`**,
+incluidas las 6 que dependían de este proyecto (contacto, notificaciones,
+planes de Resource Manager/Containers/Key Vault y diagnóstico de Key Vault).
+Quedan `Unhealthy` recomendaciones adicionales que no son requisito del PDF
+(Defender for Storage/CSPM, private link de ACR/Key Vault, más de un owner en la
+suscripción, autenticación solo Entra en PostgreSQL), algunas con costo extra.
 
 ## 5. Cómo completar la plataforma (fase 2)
 
